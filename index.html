@@ -372,6 +372,8 @@
     }
     .project-count strong { font-size: clamp(1.15rem, 1.75vw, 1.55rem); }
     .delivery-metric-value:not(.project-count) { font-size: clamp(1.4rem, 2.5vw, 2.05rem); white-space: nowrap; }
+    .sdlc-grid article { min-height: 100%; }
+    .section-intro { max-width: 48rem; margin-bottom: 1.25rem; }
   </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f8c44266-e617-4fc1-918c-865ecae966a9"></script>
 </head>
@@ -387,6 +389,7 @@
       </div>
       <nav class="header-nav" aria-label="Portfolio">
         <a class="top-button" href="#delivery" data-portfolio-event="nav-delivery-click">IT delivery</a>
+        <a class="top-button" href="#sdlc" data-portfolio-event="nav-sdlc-click">SDLC</a>
         <a class="top-button" href="#leadership" data-portfolio-event="nav-leadership-click">Leadership</a>
         <a class="top-button" href="#apps" data-portfolio-event="nav-apps-click">Apps</a>
         <a class="top-button" href="#writing" data-portfolio-event="nav-writing-click">Writing</a>
@@ -482,7 +485,7 @@
       <div class="wrap">
       <p class="role">IT delivery · Project management · Quality assurance · Team leading</p>
       <h1 id="name">Portfolio</h1>
-      <p class="intro">My experience spans the full software development lifecycle (SDLC), from clarifying customer needs and assessing feasibility during pre-sales to deploying and running services in production. I’ve written code, debugged software, performed integration and system testing, and built test automation. My service management experience includes taking releases live, transitioning services into operations, and improving them after launch.</p>
+      <p class="intro">Senior technology project and programme leadership combined with hands-on technical experience across the full Software Development Life Cycle (SDLC). I have led international, multi-vendor deliveries and worked directly with software, integration, testing, automation, cloud and infrastructure technologies—from feasibility and pre-sales through implementation, deployment and service operations.</p>
       </div>
     </section>
     <section class="wrap content-section" id="how-i-work" aria-labelledby="how-i-work-title">
@@ -491,6 +494,19 @@
         <p>I’m at my best when the problem is complex and there’s a clear outcome to work towards. Before committing to a solution, I ask what the customer needs, what the evidence tells us and what we still need to prove. I involve the people who will build, test and run the service early enough for their input to change the plan.</p>
         <p>When pressure builds, I stay calm and get closer to the work. That might mean reading code with an engineer, reproducing a defect or walking through a release with the operations team. I invite people to challenge my thinking. When a decision can’t wait, I make the call, explain why and agree the next step with the team.</p>
         <p>I lead by example. I stay involved when the work gets difficult and follow through on my commitments. As a business coach, I help teams and their leaders try new ways of working, review what improves and keep the practices that help them deliver better results.</p>
+      </div>
+    </section>
+    <section class="wrap content-section" id="sdlc" aria-labelledby="sdlc-title">
+      <h2 id="sdlc-title">End-to-end SDLC experience</h2>
+      <p class="section-intro">Hands-on technical work and delivery leadership across all phases, with specialist teams and stakeholders coordinated around clear outcomes.</p>
+      <div class="grid sdlc-grid">
+        <article><p class="category">01 · Feasibility study</p><h3>Assess and shape</h3><p>Customer needs, technical feasibility, solution options, estimates, dependencies and delivery risks—often in collaboration with sales before contract signing.</p></article>
+        <article><p class="category">02 · Plan</p><h3>Set up delivery</h3><p>Scope, schedules, budgets, resources, capacity, governance, suppliers and project plans.</p></article>
+        <article><p class="category">03 · Design</p><h3>Coordinate solution design</h3><p>Requirements, architecture and technical design coordination, integrations, infrastructure and expert input.</p></article>
+        <article><p class="category">04 · Implementation</p><h3>Build and integrate</h3><p>Hands-on software and automation experience, plus leadership of implementation, system integration and multidisciplinary experts.</p></article>
+        <article><p class="category">05 · Test</p><h3>Verify quality</h3><p>Test management, QA/QC, test automation, integration, regression, performance and security testing, defect management and release readiness.</p></article>
+        <article><p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p></article>
+        <article><p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p></article>
       </div>
     </section>
     <section class="wrap content-section" id="delivery" aria-labelledby="delivery-title">
@@ -521,15 +537,15 @@
         <article>
           <p class="category">Enterprise transformation</p>
           <h3>ERP transformation</h3>
-          <p>As a Program Specialist, I led ERP transformation programs across Europe, from defining requirements and redesigning business processes to integrating systems and migrating data. </p>
+          <p>As a Programme Specialist, I led ERP transformation programmes across Europe, from defining requirements and redesigning business processes to integrating systems and migrating data. My Onninen experience also included SAP S/4HANA and SharePoint on-premises-to-cloud transformation.</p>
           <p>I worked with business and technical teams to prepare migrated data and interfaces for end-to-end testing, then supported deployment and the handover to operations.</p>
         </article>
         <article>
           <p class="category">Program governance</p>
           <h3>Portfolio and delivery governance</h3>
           <p>I led a €15M program in Europe, managing priorities, team capacity, dependencies and risks across its projects. I also managed IT service delivery globally.</p>
-          <p>I created a Quality Book and a Project Delivery Process Handbook to give teams a consistent way to plan, deliver and review projects.</p>
-          <p>I set up a project support process for sales so delivery teams could help define scope, estimate effort and flag risks before commitments were made.</p>
+          <p>I created a Quality Book and a Project Delivery Process Handbook to give teams a consistent way to plan, deliver and review projects. I also established company-level development processes and a quality handbook.</p>
+          <p>I set up a project support process for sales so delivery teams could help define scope, estimate effort and flag risks before commitments were made. At Onninen, I managed a global programme of approximately €15M, including SAP S/4HANA ERP transformation and an enterprise SharePoint migration from on-premises to cloud services.</p>
         </article>
         <article>
           <p class="category">Industrial data</p>
@@ -541,13 +557,24 @@
           <p class="category">Quality engineering and DevOps</p>
           <h3>Scaling automation across teams</h3>
           <p>I led test teams of up to 12 people and designed and implemented automated tests. Automation covered approximately 80% of test cases, reducing manual regression testing. I received a development award for my work on test automation.</p>
-          <p>As Test Manager/Evangelist, I integrated automated functional, integration and regression tests into CI/CD pipelines so DevOps teams could detect issues earlier and make better-informed release decisions. I also led the testing community, helping teams share testing and test-automation practices, agree on common testing standards and learn from each other.</p>
+          <p>As Test Manager/Evangelist, I integrated automated functional, integration and regression tests into CI/CD pipelines so DevOps teams could detect issues earlier and make better-informed release decisions. I also led the testing community, helping teams share testing and test-automation practices, agree on common testing standards and learn from each other. Earlier, I led testing for business cloud services offering capacity on demand.</p>
         </article>
         <article>
           <p class="category">Geospatial software delivery</p>
           <h3>Delivering GIS solutions across multiple suppliers</h3>
           <p>I led international projects delivering cloud-based and mobile GIS applications. I oversaw software and hardware delivery across suppliers and coordinated the integration of spatial data from GIS applications, back-end systems and external sources.</p>
           <p>I developed and implemented a company-wide Quality Plan that defined who was responsible for quality and which checks teams needed to perform. I used Agile practices to align development across suppliers and made verification and validation part of the delivery process through release.</p>
+        </article>
+        <article>
+          <p class="category">Greenfield infrastructure</p>
+          <h3>Preparing a new plant site</h3>
+          <p>I led the planning process for establishing a new industrial plant on a previously undeveloped site, coordinating and directing multidisciplinary experts. I managed the planning and sequencing of essential enabling infrastructure, including electrical power and telecommunications, as prerequisites for subsequent plant construction.</p>
+        </article>
+        <article>
+          <p class="category">Energy and connected infrastructure</p>
+          <h3>Distributed energy and storage</h3>
+          <p>As Project Manager, I led Distributed Energy Management (DES) and integrated energy-storage projects combining cloud, AI, IoT, hardware, software and ongoing services.</p>
+          <p>My wider delivery portfolio included cybersecurity, segmented IT/OT networks, data-centre and cloud-related infrastructure, connectivity and international technology partners.</p>
         </article>
         <article>
           <p class="category">AI and leadership</p>
@@ -562,13 +589,13 @@
       <dl class="delivery-metrics-grid">
         <div>
           <dt>Project volume</dt>
-          <dd class="delivery-metric-value project-count"><strong>&gt;120</strong> post-projects</dd>
-          <dd class="delivery-metric-value project-count"><strong>&gt;150</strong> pre-projects</dd>
+          <dd class="delivery-metric-value project-count"><strong>120</strong> pre-sales projects</dd>
+          <dd class="delivery-metric-value project-count"><strong>150</strong> post-contract projects</dd>
         </div>
         <div>
           <dt>Value</dt>
           <dd class="delivery-metric-value">900€-15M€</dd>
-          <dd class="delivery-metric-context">Value range of projects and programs I worked on.</dd>
+          <dd class="delivery-metric-context">Projects and programmes up to €15M.</dd>
         </div>
         <div>
           <dt>Project group size</dt>
@@ -581,6 +608,15 @@
           <dd class="delivery-metric-context">People in the teams I led.</dd>
         </div>
       </dl>
+    </section>
+    <section class="wrap content-section" id="highlights" aria-labelledby="highlights-title">
+      <h2 id="highlights-title">Selected achievements</h2>
+      <div class="grid">
+        <article><p class="category">Commercial impact</p><h3>€8M sales portal</h3><p>Led development of a web-based sales portal that generated approximately €8M in turnover.</p></article>
+        <article><p class="category">Business improvement</p><h3>From loss-making to profitable</h3><p>Developed an underperforming team into a profitable operation through leadership and continuous improvement.</p></article>
+        <article><p class="category">Recognition</p><h3>Automation and technology awards</h3><p>Received an Automation Award and a Technology &amp; Architecture Award.</p></article>
+        <article><p class="category">Delivery performance</p><h3>Project outcomes</h3><p>Approximately 70% of projects achieved their target or were completed ahead of schedule.</p></article>
+      </div>
     </section>
     <section class="leadership" id="leadership" aria-labelledby="leadership-title">
       <div class="wrap leadership-layout">

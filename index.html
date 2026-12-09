@@ -687,13 +687,17 @@
       box-shadow: none;
     }
     .sdlc-wheel-card::before { display: none; }
-    .sdlc-active-panel { position: relative; min-width: 0; min-height: 19rem; display: grid; align-items: stretch; }
+    .sdlc-active-panel { position: relative; min-width: 0; min-height: 19rem; display: grid; align-items: stretch; overflow: hidden; }
     .sdlc-phase-card {
       grid-area: 1 / 1;
+      width: 100%;
+      min-width: 0;
       min-height: 19rem;
+      box-sizing: border-box;
       opacity: 0;
       visibility: hidden;
-      animation: sdlc-phase-cycle 35s linear infinite;
+      z-index: 0;
+      animation: sdlc-phase-cycle 35s linear infinite both;
       animation-delay: var(--phase-delay);
       border: 1px solid #e6c36f;
       background: linear-gradient(145deg, #f3d88f 0%, #d6a64c 55%, #a87527 100%);
@@ -707,8 +711,8 @@
     .sdlc-phase-card h3 { color: #2b2112; }
     .sdlc-phase-card p { color: #3d2c17; }
     @keyframes sdlc-phase-cycle {
-      0%, 14.2857% { opacity: 1; visibility: visible; transform: translateY(0); }
-      14.3%, 100% { opacity: 0; visibility: hidden; transform: translateY(5px); }
+      0%, 14.2857% { opacity: 1; visibility: visible; z-index: 1; transform: translateY(0); }
+      14.3%, 100% { opacity: 0; visibility: hidden; z-index: 0; transform: translateY(0); }
     }
     @media (max-width: 760px) {
       .sdlc-showcase { grid-template-columns: 1fr; gap: 1rem; }
@@ -967,22 +971,22 @@
         <article class="sdlc-phase-card phase-1" style="--phase-delay:0s">
           <p class="category">01 · Feasibility study</p><h3>Assess and shape</h3><p>Customer needs, technical feasibility, solution options, estimates, dependencies and delivery risks—often in collaboration with sales before contract signing.</p>
         </article>
-        <article class="sdlc-phase-card phase-2" style="--phase-delay:-7.5s">
+        <article class="sdlc-phase-card phase-2" style="--phase-delay:-30s">
           <p class="category">02 · Plan</p><h3>Set up delivery</h3><p>Scope, schedules, budgets, resources, capacity, governance, suppliers and project plans.</p>
         </article>
-        <article class="sdlc-phase-card phase-3" style="--phase-delay:-12.5s">
+        <article class="sdlc-phase-card phase-3" style="--phase-delay:-25s">
           <p class="category">03 · Design</p><h3>Coordinate solution design</h3><p>Requirements, architecture and technical design coordination, integrations, infrastructure and expert input.</p>
         </article>
-        <article class="sdlc-phase-card phase-4" style="--phase-delay:-17.5s">
+        <article class="sdlc-phase-card phase-4" style="--phase-delay:-20s">
           <p class="category">04 · Implementation</p><h3>Build and integrate</h3><p>Hands-on software and automation experience, plus leadership of implementation, system integration and multidisciplinary experts.</p>
         </article>
-        <article class="sdlc-phase-card phase-5" style="--phase-delay:-22.5s">
+        <article class="sdlc-phase-card phase-5" style="--phase-delay:-15s">
           <p class="category">05 · Test</p><h3>Verify quality</h3><p>Test management, QA/QC, test automation, integration, regression, performance and security testing, defect management and release readiness.</p>
         </article>
-        <article class="sdlc-phase-card phase-6" style="--phase-delay:-27.5s">
+        <article class="sdlc-phase-card phase-6" style="--phase-delay:-10s">
           <p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p>
         </article>
-        <article class="sdlc-phase-card phase-7" style="--phase-delay:-32.5s">
+        <article class="sdlc-phase-card phase-7" style="--phase-delay:-5s">
           <p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p>
         </article>
         </div>

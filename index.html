@@ -671,38 +671,72 @@
       position: relative;
       display: grid;
       place-items: center;
-      min-height: 15rem;
-      margin: .4rem 0 .8rem;
+      min-height: 19rem;
+      margin: .15rem 0;
       isolation: isolate;
     }
-    .sdlc-wheel {
-      position: relative;
-      width: min(13rem, 75vw);
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border: 7px solid #d6ad56;
-      border-radius: 50%;
-      background: conic-gradient(from -25deg, #173b50 0deg 49deg, #d6ad56 49deg 52deg, #102b40 52deg 101deg, #d6ad56 101deg 104deg, #173b50 104deg 153deg, #d6ad56 153deg 156deg, #102b40 156deg 205deg, #d6ad56 205deg 208deg, #173b50 208deg 257deg, #d6ad56 257deg 260deg, #102b40 260deg 309deg, #d6ad56 309deg 312deg, #173b50 312deg 360deg);
-      box-shadow: 0 0 0 5px #f4d98e55, 0 12px 30px #02090e88, inset 0 0 22px #02090eaa;
-      animation: sdlc-wheel-spin 24s linear infinite;
+    .sdlc-wheel-svg {
+      display: block;
+      width: min(19rem, 88vw);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 12px 20px #02090e88);
     }
-    .sdlc-wheel::before { content: none; }
+    .sdlc-wheel-rotor {
+      transform-origin: 250px 250px;
+      animation: sdlc-wheel-spin 35s linear infinite;
+    }
+    .wheel-segment {
+      fill: url(#gold-wheel-gradient);
+      fill: #b9852d;
+      stroke: #ffe8a5;
+      stroke-width: 5;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 2px 3px #3c2608);
+      animation: sdlc-segment-highlight 35s linear infinite;
+      animation-delay: calc(var(--segment) * -5s);
+    }
+    .segment-2,.segment-4,.segment-6 { fill: #d6a644; }
+    .wheel-label {
+      fill: #fff3cf;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      paint-order: stroke;
+      stroke: #76501b;
+      stroke-width: 2px;
+      stroke-linejoin: round;
+    }
+    .wheel-hub-ring { fill: none; stroke: #fff0c1; stroke-width: 7; }
+    .wheel-hub { fill: url(#wheel-hub-gradient); stroke: #fff0c1; stroke-width: 4; }
+    .wheel-center-label {
+      fill: #493311;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
     .sdlc-wheel-pointer {
       position: absolute;
-      z-index: 2;
-      top: .1rem;
+      z-index: 3;
+      top: .2rem;
+      left: 50%;
+      transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 24px solid #f4d98e;
-      filter: drop-shadow(0 2px 3px #000);
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 31px solid #fff0c1;
+      filter: drop-shadow(0 3px 4px #000);
     }
     @keyframes sdlc-wheel-spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) {
-      .sdlc-wheel { animation: none; }
+    @keyframes sdlc-segment-highlight {
+      0%, 12% { stroke: #fff8df; stroke-width: 10; filter: drop-shadow(0 0 12px #fff0b0) drop-shadow(0 2px 3px #3c2608); }
+      14%, 100% { stroke: #ffe8a5; stroke-width: 5; filter: drop-shadow(0 2px 3px #3c2608); }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .sdlc-wheel-rotor, .wheel-segment { animation: none; }
+    }
+    .sdlc-wheel-svg defs { display: none; }
   </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f8c44266-e617-4fc1-918c-865ecae966a9"></script>
 </head>
@@ -837,9 +871,30 @@
         <article><p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p></article>
         <article><p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p></article>
         <article class="sdlc-wheel-card sdlc-wheel-card-visual-only">
-          <div class="sdlc-wheel-visual" role="img" aria-label="Decorative rotating gold wheel graphic">
+          <div class="sdlc-wheel-visual" role="img" aria-label="Animated golden software development lifecycle wheel with seven labelled phases. A fixed pointer highlights each phase in turn.">
             <div class="sdlc-wheel-pointer"></div>
-            <div class="sdlc-wheel"></div>
+            <svg class="sdlc-wheel-svg" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+              <g class="sdlc-wheel-rotor">
+              <path class="wheel-segment segment-1" style="--segment:0" d="M 155.4 53.6 A 218 218 0 0 1 344.6 53.6 L 294.3 158.1 A 102 102 0 0 0 205.7 158.1 Z"/>
+              <text class="wheel-label" x="250.0" y="92.0" text-anchor="middle">FEASIBILITY</text>
+              <path class="wheel-segment segment-2" style="--segment:1" d="M 344.6 53.6 A 218 218 0 0 1 462.5 201.5 L 349.4 227.3 A 102 102 0 0 0 294.3 158.1 Z"/>
+              <text class="wheel-label" x="373.5" y="151.5" text-anchor="middle">PLAN</text>
+              <path class="wheel-segment segment-3" style="--segment:2" d="M 462.5 201.5 A 218 218 0 0 1 420.4 385.9 L 329.7 313.6 A 102 102 0 0 0 349.4 227.3 Z"/>
+              <text class="wheel-label" x="404.0" y="285.2" text-anchor="middle">DESIGN</text>
+              <path class="wheel-segment segment-4" style="--segment:3" d="M 420.4 385.9 A 218 218 0 0 1 250.0 468.0 L 250.0 352.0 A 102 102 0 0 0 329.7 313.6 Z"/>
+              <text class="wheel-label" x="318.6" y="392.4" text-anchor="middle">IMPLEMENT</text>
+              <path class="wheel-segment segment-5" style="--segment:4" d="M 250.0 468.0 A 218 218 0 0 1 79.6 385.9 L 170.3 313.6 A 102 102 0 0 0 250.0 352.0 Z"/>
+              <text class="wheel-label" x="181.4" y="392.4" text-anchor="middle">TEST</text>
+              <path class="wheel-segment segment-6" style="--segment:5" d="M 79.6 385.9 A 218 218 0 0 1 37.5 201.5 L 150.6 227.3 A 102 102 0 0 0 170.3 313.6 Z"/>
+              <text class="wheel-label" x="96.0" y="285.2" text-anchor="middle">DEPLOY</text>
+              <path class="wheel-segment segment-7" style="--segment:6" d="M 37.5 201.5 A 218 218 0 0 1 155.4 53.6 L 205.7 158.1 A 102 102 0 0 0 150.6 227.3 Z"/>
+              <text class="wheel-label" x="126.5" y="151.5" text-anchor="middle">MAINTAIN</text>
+                <circle cx="250" cy="250" r="101" class="wheel-hub-ring"/>
+              </g>
+              <circle cx="250" cy="250" r="86" class="wheel-hub"/>
+              <text x="250" y="244" class="wheel-center-label" text-anchor="middle">SOFTWARE</text>
+              <text x="250" y="272" class="wheel-center-label" text-anchor="middle">LIFECYCLE</text>
+            </svg>
           </div>
         </article>
       </div>

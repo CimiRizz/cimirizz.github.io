@@ -414,12 +414,63 @@
       text-decoration: none;
     }
     .header-nav a:hover, .header-profiles a:hover { color: var(--accent); }
-    .header-links .top-button {
-      border: 1px solid #55e0c0;
-      background: linear-gradient(135deg, #1a8b7b, #146b70);
-      box-shadow: 0 0 0 1px #55e0c01c, 0 8px 24px #02090e66;
-      border-radius: 999px;
-      padding-inline: 1rem;
+    /* Unified 3D treatment for every control in the top bar. */
+    header .top-button {
+      position: relative;
+      isolation: isolate;
+      color: #e4f6f5;
+      border: 1px solid #47717a;
+      border-radius: .72rem;
+      background: linear-gradient(180deg, #294d59 0%, #193744 48%, #102936 100%);
+      box-shadow:
+        inset 0 1px 0 #ffffff38,
+        inset 0 -2px 0 #02090e80,
+        0 3px 0 #07131d,
+        0 6px 12px #02090e70;
+      text-shadow: 0 1px 1px #02090e80;
+      transform: translateY(0);
+      transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+    }
+    header .header-links .top-button {
+      color: #f2fffc;
+      border-color: #69e8ca;
+      border-radius: .72rem;
+      background: linear-gradient(180deg, #25a18b 0%, #117b70 52%, #0b5b58 100%);
+      box-shadow:
+        inset 0 1px 0 #ffffff55,
+        inset 0 -2px 0 #03433f99,
+        0 3px 0 #063d3b,
+        0 7px 15px #02090e70;
+    }
+    @media (hover: hover) {
+      header .top-button:hover {
+        color: #ffffff;
+        filter: brightness(1.13);
+        transform: translateY(-2px);
+        box-shadow:
+          inset 0 1px 0 #ffffff48,
+          inset 0 -2px 0 #02090e80,
+          0 5px 0 #07131d,
+          0 10px 18px #02090e80;
+      }
+      header .header-links .top-button:hover {
+        box-shadow:
+          inset 0 1px 0 #ffffff66,
+          inset 0 -2px 0 #03433f99,
+          0 5px 0 #063d3b,
+          0 11px 20px #02090e80;
+      }
+    }
+    header .top-button:active {
+      filter: brightness(.98);
+      transform: translateY(2px);
+      box-shadow:
+        inset 0 2px 5px #02090e66,
+        0 1px 0 #07131d,
+        0 2px 4px #02090e66;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      header .top-button { transition: none; }
     }
     .hero {
       min-height: min(760px, 78vh);

@@ -751,7 +751,7 @@
       stroke-linejoin: round;
       filter: drop-shadow(0 2px 3px #3c2608);
       animation: sdlc-segment-highlight 35s linear infinite;
-      animation-delay: calc(-2.5s - var(--segment) * 5s);
+      animation-delay: calc(-2.5s + var(--segment) * 5s);
     }
     .segment-2,.segment-4,.segment-6 { fill: #d6a644; }
     .wheel-label {
@@ -968,25 +968,25 @@
                   </article>
         </div>
         <div class="sdlc-active-panel" aria-live="polite" aria-label="Currently highlighted SDLC phase">
-        <article class="sdlc-phase-card phase-1" style="--phase-delay:0s">
+        <article class="sdlc-phase-card phase-1" style="--phase-delay:-2.5s">
           <p class="category">01 · Feasibility study</p><h3>Assess and shape</h3><p>Customer needs, technical feasibility, solution options, estimates, dependencies and delivery risks—often in collaboration with sales before contract signing.</p>
         </article>
-        <article class="sdlc-phase-card phase-2" style="--phase-delay:-30s">
+        <article class="sdlc-phase-card phase-2" style="--phase-delay:-32.5s">
           <p class="category">02 · Plan</p><h3>Set up delivery</h3><p>Scope, schedules, budgets, resources, capacity, governance, suppliers and project plans.</p>
         </article>
-        <article class="sdlc-phase-card phase-3" style="--phase-delay:-25s">
+        <article class="sdlc-phase-card phase-3" style="--phase-delay:-27.5s">
           <p class="category">03 · Design</p><h3>Coordinate solution design</h3><p>Requirements, architecture and technical design coordination, integrations, infrastructure and expert input.</p>
         </article>
-        <article class="sdlc-phase-card phase-4" style="--phase-delay:-20s">
+        <article class="sdlc-phase-card phase-4" style="--phase-delay:-22.5s">
           <p class="category">04 · Implementation</p><h3>Build and integrate</h3><p>Hands-on software and automation experience, plus leadership of implementation, system integration and multidisciplinary experts.</p>
         </article>
-        <article class="sdlc-phase-card phase-5" style="--phase-delay:-15s">
+        <article class="sdlc-phase-card phase-5" style="--phase-delay:-17.5s">
           <p class="category">05 · Test</p><h3>Verify quality</h3><p>Test management, QA/QC, test automation, integration, regression, performance and security testing, defect management and release readiness.</p>
         </article>
-        <article class="sdlc-phase-card phase-6" style="--phase-delay:-10s">
+        <article class="sdlc-phase-card phase-6" style="--phase-delay:-12.5s">
           <p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p>
         </article>
-        <article class="sdlc-phase-card phase-7" style="--phase-delay:-5s">
+        <article class="sdlc-phase-card phase-7" style="--phase-delay:-7.5s">
           <p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p>
         </article>
         </div>

@@ -665,6 +665,73 @@
       article:hover { transform: none; }
     }
 
+    .sdlc-wheel-card { overflow: hidden; }
+    .sdlc-wheel-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 15rem;
+      margin: .4rem 0 .8rem;
+      isolation: isolate;
+    }
+    .sdlc-wheel {
+      position: relative;
+      width: min(13rem, 75vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 7px solid #d6ad56;
+      border-radius: 50%;
+      background: conic-gradient(from -25deg, #173b50 0deg 49deg, #d6ad56 49deg 52deg, #102b40 52deg 101deg, #d6ad56 101deg 104deg, #173b50 104deg 153deg, #d6ad56 153deg 156deg, #102b40 156deg 205deg, #d6ad56 205deg 208deg, #173b50 208deg 257deg, #d6ad56 257deg 260deg, #102b40 260deg 309deg, #d6ad56 309deg 312deg, #173b50 312deg 360deg);
+      box-shadow: 0 0 0 5px #f4d98e55, 0 12px 30px #02090e88, inset 0 0 22px #02090eaa;
+      animation: sdlc-wheel-spin 24s linear infinite;
+    }
+    .sdlc-wheel::before {
+      content: "FEASIBILITY  •  PLAN  •  DESIGN  •  BUILD  •  TEST  •  DEPLOY  •  MAINTAIN";
+      position: absolute;
+      inset: 12%;
+      display: grid;
+      place-items: center;
+      padding: 1.1rem;
+      border: 1px solid #f3d991aa;
+      border-radius: 50%;
+      color: #f5d98d;
+      background: radial-gradient(circle, #18384b, #071722);
+      font-size: .58rem;
+      font-weight: 800;
+      line-height: 1.8;
+      letter-spacing: .07em;
+      text-align: center;
+      text-shadow: 0 1px 5px #000;
+    }
+    .sdlc-wheel span {
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 4.1rem;
+      aspect-ratio: 1;
+      border: 3px solid #f4d98e;
+      border-radius: 50%;
+      color: #493311;
+      background: linear-gradient(145deg, #fff0c8, #d6ad56);
+      font-weight: 900;
+      box-shadow: 0 3px 12px #02090eaa;
+    }
+    .sdlc-wheel-pointer {
+      position: absolute;
+      z-index: 2;
+      top: .1rem;
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 24px solid #f4d98e;
+      filter: drop-shadow(0 2px 3px #000);
+    }
+    @keyframes sdlc-wheel-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .sdlc-wheel { animation: none; }
+    }
   </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f8c44266-e617-4fc1-918c-865ecae966a9"></script>
 </head>
@@ -798,6 +865,15 @@
         <article><p class="category">05 · Test</p><h3>Verify quality</h3><p>Test management, QA/QC, test automation, integration, regression, performance and security testing, defect management and release readiness.</p></article>
         <article><p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p></article>
         <article><p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p></article>
+        <article class="sdlc-wheel-card">
+          <p class="category">08 · End-to-end lifecycle</p>
+          <h3>The full SDLC cycle</h3>
+          <div class="sdlc-wheel-visual" role="img" aria-label="Rotating SDLC wheel showing feasibility, plan, design, build, test, deploy and maintain">
+            <div class="sdlc-wheel-pointer"></div>
+            <div class="sdlc-wheel"><span>SDLC</span></div>
+          </div>
+          <p>One connected lifecycle—from feasibility and planning through design, build, test, deployment and continuous improvement.</p>
+        </article>
       </div>
     </section>
     <section class="wrap content-section" id="delivery" aria-labelledby="delivery-title">

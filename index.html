@@ -33,6 +33,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem .5rem;
     }
     .header-identity { column-gap: .9rem; justify-content: flex-start; }
+    .header-tagline { color: var(--accent); font-size: .72rem; font-weight: 700; line-height: 1.35; letter-spacing: .025em; max-width: 20rem; }
     header .brand { font-size: clamp(1.2rem, 2vw, 1.45rem); }
     @media (min-width: 66rem) {
       header .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
@@ -845,6 +846,7 @@
     <div class="wrap">
       <div class="header-identity">
         <a class="brand" href="#top" data-portfolio-event="nav-top-click">Kimmo Rissanen</a>
+        <p class="header-tagline">Technology project &amp; programme leadership · Digital transformation · AI &amp; automation</p>
         <div class="header-links" role="group" aria-label="CV downloads">
           <a class="top-button" href="CV_KimmoRissanen.pdf" download data-portfolio-event="cv-click">Download CV</a>
           <a class="top-button" href="CV_KimmoRissanenATSLong.pdf" download id="ats-cv-download" data-portfolio-event="ats-cv-click">ATS friendly CV</a>
@@ -946,7 +948,7 @@
       </svg>
       <button class="motion-button" type="button" hidden data-portfolio-event="background-animation-click">Pause background animation</button>
       <div class="wrap">
-      <p class="role">Technology project & programme leadership · Digital transformation · AI & automation</p>
+      
       <h1 id="name">Portfolio</h1>
       <p class="intro">I combine strategic project and programme leadership with hands-on technical experience and a practical understanding of how technology creates business value. Across industries and delivery models, I connect business goals, specialist expertise and execution—from early feasibility and planning through engineering, integration, quality, deployment and ongoing service improvement.</p>
       </div>

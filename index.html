@@ -127,7 +127,42 @@
     .leadership strong { color: #fff; }
     .leadership ul { margin: 1.2rem 0 0; padding-left: 1.2rem; }
     .leadership li + li { margin-top: .6rem; }
-    .team-photo { margin: 0; }
+    .team-photo { margin: 0; position: relative; }
+    .team-photo .idea-caption {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 12%;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .team-photo .idea-caption span {
+      display: inline-block;
+      max-width: 100%;
+      padding: .8rem 1.1rem;
+      border: 1px solid #f4d58b;
+      border-radius: 1rem 1rem 1rem .25rem;
+      background: linear-gradient(135deg, #fff0c4, #d6a644 70%, #a87424);
+      color: #382407;
+      box-shadow: 0 8px 24px #0008, inset 0 1px 0 #fff9;
+      font-weight: 850;
+      font-size: clamp(.85rem, 2.4vw, 1.12rem);
+      line-height: 1.35;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(12px) scale(.96);
+      animation: idea-caption-appear 1s ease-out .8s forwards, idea-caption-glow 2.8s ease-in-out 2s infinite;
+    }
+    @keyframes idea-caption-appear {
+      0% { opacity: 0; transform: translateY(12px) scale(.96); }
+      70% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes idea-caption-glow {
+      0%, 100% { box-shadow: 0 8px 24px #0008, inset 0 1px 0 #fff9; }
+      50% { box-shadow: 0 8px 30px #f0c45b88, 0 0 18px #f0c45b55, inset 0 1px 0 #fff9; }
+    }
     .team-photo img {
       display: block;
       width: 100%;
@@ -138,6 +173,9 @@
       border-radius: .9rem;
     }
     .team-photo figcaption { font-size: .82rem; margin-top: .6rem; }
+    @media (prefers-reduced-motion: reduce) {
+      .team-photo .idea-caption span { animation: none; opacity: 1; transform: none; }
+    }
     @media (max-width: 46rem) {
       .leadership-layout { grid-template-columns: 1fr; }
       .team-photo { width: min(33.333%, 16rem); justify-self: center; }
@@ -1114,6 +1152,9 @@
         </div>
         <figure class="team-photo">
           <img src="screenshots/llScene.png" width="1000" height="667" alt="Two colleagues discussing a workflow at a whiteboard" loading="lazy">
+          <div class="idea-caption" aria-label="This is a very good idea">
+            <span aria-hidden="true">“This is a very good idea!”</span>
+          </div>
           <figcaption>Illustrative team scene</figcaption>
         </figure>
       </div>

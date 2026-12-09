@@ -676,7 +676,17 @@
       margin: 1rem 0 1.75rem;
     }
     .sdlc-wheel-column { min-width: 0; display: flex; justify-content: flex-start; }
-    .sdlc-wheel-card { overflow: hidden; width: min(100%, 32rem); margin: 0; }
+    .sdlc-wheel-card {
+      overflow: visible;
+      width: min(100%, 32rem);
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .sdlc-wheel-card::before { display: none; }
     .sdlc-active-panel { position: relative; min-width: 0; min-height: 19rem; display: grid; align-items: stretch; }
     .sdlc-phase-card {
       grid-area: 1 / 1;
@@ -750,10 +760,15 @@
     .wheel-hub-ring { fill: none; stroke: #fff0c1; stroke-width: 7; }
     .wheel-hub { fill: url(#wheel-hub-gradient); stroke: #fff0c1; stroke-width: 4; }
     .wheel-center-label {
-      fill: #493311;
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: .5px;
+      fill: #3b2609;
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing: .8px;
+      paint-order: stroke;
+      stroke: #f7df9d;
+      stroke-width: .8px;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 1px #fff0c8aa);
     }
     .sdlc-wheel-pointer {
       position: absolute;

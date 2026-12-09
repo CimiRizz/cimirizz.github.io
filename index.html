@@ -33,6 +33,8 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem .5rem;
     }
     .header-identity { column-gap: .9rem; justify-content: flex-start; }
+    .brand-block { display: flex; flex-direction: column; align-items: flex-start; gap: .12rem; }
+    .header-tagline { margin: 0; }
     .header-tagline { color: var(--accent); font-size: .72rem; font-weight: 700; line-height: 1.35; letter-spacing: .025em; max-width: 20rem; }
     header .brand { font-size: clamp(1.2rem, 2vw, 1.45rem); }
     @media (min-width: 66rem) {
@@ -847,8 +849,10 @@
   <header>
     <div class="wrap">
       <div class="header-identity">
-        <a class="brand" href="#top" data-portfolio-event="nav-top-click">Kimmo Rissanen</a>
-        <p class="header-tagline">Technology project &amp; programme leadership · Digital transformation · AI &amp; automation</p>
+        <div class="brand-block">
+          <a class="brand" href="#top" data-portfolio-event="nav-top-click">Kimmo Rissanen</a>
+          <p class="header-tagline">Technology project &amp; programme leadership · Digital transformation · AI &amp; automation</p>
+        </div>
         <div class="header-links" role="group" aria-label="CV downloads">
           <a class="top-button" href="CV_KimmoRissanen.pdf" download data-portfolio-event="cv-click">Download CV</a>
           <a class="top-button" href="CV_KimmoRissanenATSLong.pdf" download id="ats-cv-download" data-portfolio-event="ats-cv-click">ATS friendly CV</a>

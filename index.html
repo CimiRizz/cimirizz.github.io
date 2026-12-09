@@ -686,37 +686,7 @@
       box-shadow: 0 0 0 5px #f4d98e55, 0 12px 30px #02090e88, inset 0 0 22px #02090eaa;
       animation: sdlc-wheel-spin 24s linear infinite;
     }
-    .sdlc-wheel::before {
-      content: "FEASIBILITY  •  PLAN  •  DESIGN  •  BUILD  •  TEST  •  DEPLOY  •  MAINTAIN";
-      position: absolute;
-      inset: 12%;
-      display: grid;
-      place-items: center;
-      padding: 1.1rem;
-      border: 1px solid #f3d991aa;
-      border-radius: 50%;
-      color: #f5d98d;
-      background: radial-gradient(circle, #18384b, #071722);
-      font-size: .58rem;
-      font-weight: 800;
-      line-height: 1.8;
-      letter-spacing: .07em;
-      text-align: center;
-      text-shadow: 0 1px 5px #000;
-    }
-    .sdlc-wheel span {
-      z-index: 1;
-      display: grid;
-      place-items: center;
-      width: 4.1rem;
-      aspect-ratio: 1;
-      border: 3px solid #f4d98e;
-      border-radius: 50%;
-      color: #493311;
-      background: linear-gradient(145deg, #fff0c8, #d6ad56);
-      font-weight: 900;
-      box-shadow: 0 3px 12px #02090eaa;
-    }
+    .sdlc-wheel::before { content: none; }
     .sdlc-wheel-pointer {
       position: absolute;
       z-index: 2;
@@ -865,14 +835,11 @@
         <article><p class="category">05 · Test</p><h3>Verify quality</h3><p>Test management, QA/QC, test automation, integration, regression, performance and security testing, defect management and release readiness.</p></article>
         <article><p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p></article>
         <article><p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p></article>
-        <article class="sdlc-wheel-card">
-          <p class="category">08 · End-to-end lifecycle</p>
-          <h3>The full SDLC cycle</h3>
-          <div class="sdlc-wheel-visual" role="img" aria-label="Rotating SDLC wheel showing feasibility, plan, design, build, test, deploy and maintain">
+        <article class="sdlc-wheel-card sdlc-wheel-card-visual-only">
+          <div class="sdlc-wheel-visual" role="img" aria-label="Decorative rotating gold wheel graphic">
             <div class="sdlc-wheel-pointer"></div>
-            <div class="sdlc-wheel"><span>SDLC</span></div>
+            <div class="sdlc-wheel"></div>
           </div>
-          <p>One connected lifecycle—from feasibility and planning through design, build, test, deployment and continuous improvement.</p>
         </article>
       </div>
     </section>

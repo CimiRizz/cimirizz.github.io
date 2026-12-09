@@ -685,16 +685,17 @@
       visibility: hidden;
       animation: sdlc-phase-cycle 35s linear infinite;
       animation-delay: var(--phase-delay);
-      border: 1px solid #d6ad56;
-      background: linear-gradient(145deg, #f3d88f, #c18b32 58%, #8e611f);
-      color: #2b2112;
-      box-shadow: 0 14px 34px #02090e66, inset 0 1px 0 #fff4cf;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      box-shadow: none;
     }
-    .sdlc-phase-card .category { color: #5a3b12; font-weight: 800; }
-    .sdlc-phase-card h3, .sdlc-phase-card p { color: #2b2112; }
+    .sdlc-phase-card .category { color: #d6ad56; font-weight: 800; }
+    .sdlc-phase-card h3 { color: #edf6f7; }
+    .sdlc-phase-card p { color: #b4c6cc; }
     @keyframes sdlc-phase-cycle {
-      0%, 12% { opacity: 1; visibility: visible; transform: translateY(0); }
-      14%, 100% { opacity: 0; visibility: hidden; transform: translateY(5px); }
+      0%, 14.2857% { opacity: 1; visibility: visible; transform: translateY(0); }
+      14.3%, 100% { opacity: 0; visibility: hidden; transform: translateY(5px); }
     }
     @media (max-width: 760px) {
       .sdlc-showcase { grid-template-columns: 1fr; gap: 1rem; }
@@ -733,7 +734,7 @@
       stroke-linejoin: round;
       filter: drop-shadow(0 2px 3px #3c2608);
       animation: sdlc-segment-highlight 35s linear infinite;
-      animation-delay: calc(var(--segment) * -5s);
+      animation-delay: calc(-2.5s - var(--segment) * 5s);
     }
     .segment-2,.segment-4,.segment-6 { fill: #d6a644; }
     .wheel-label {
@@ -769,8 +770,8 @@
     }
     @keyframes sdlc-wheel-spin { to { transform: rotate(360deg); } }
     @keyframes sdlc-segment-highlight {
-      0%, 12% { stroke: #fff8df; stroke-width: 10; filter: drop-shadow(0 0 12px #fff0b0) drop-shadow(0 2px 3px #3c2608); }
-      14%, 100% { stroke: #ffe8a5; stroke-width: 5; filter: drop-shadow(0 2px 3px #3c2608); }
+      0%, 14.2857% { stroke: #fff8df; stroke-width: 10; filter: drop-shadow(0 0 12px #fff0b0) drop-shadow(0 2px 3px #3c2608); }
+      14.3%, 100% { stroke: #ffe8a5; stroke-width: 5; filter: drop-shadow(0 2px 3px #3c2608); }
     }
     @media (prefers-reduced-motion: reduce) {
       .sdlc-wheel-rotor, .wheel-segment { animation: none; }
@@ -948,22 +949,22 @@
         <article class="sdlc-phase-card phase-1" style="--phase-delay:0s">
           <p class="category">01 · Feasibility study</p><h3>Assess and shape</h3><p>Customer needs, technical feasibility, solution options, estimates, dependencies and delivery risks—often in collaboration with sales before contract signing.</p>
         </article>
-        <article class="sdlc-phase-card phase-2" style="--phase-delay:-5s">
+        <article class="sdlc-phase-card phase-2" style="--phase-delay:-7.5s">
           <p class="category">02 · Plan</p><h3>Set up delivery</h3><p>Scope, schedules, budgets, resources, capacity, governance, suppliers and project plans.</p>
         </article>
-        <article class="sdlc-phase-card phase-3" style="--phase-delay:-10s">
+        <article class="sdlc-phase-card phase-3" style="--phase-delay:-12.5s">
           <p class="category">03 · Design</p><h3>Coordinate solution design</h3><p>Requirements, architecture and technical design coordination, integrations, infrastructure and expert input.</p>
         </article>
-        <article class="sdlc-phase-card phase-4" style="--phase-delay:-15s">
+        <article class="sdlc-phase-card phase-4" style="--phase-delay:-17.5s">
           <p class="category">04 · Implementation</p><h3>Build and integrate</h3><p>Hands-on software and automation experience, plus leadership of implementation, system integration and multidisciplinary experts.</p>
         </article>
-        <article class="sdlc-phase-card phase-5" style="--phase-delay:-20s">
+        <article class="sdlc-phase-card phase-5" style="--phase-delay:-22.5s">
           <p class="category">05 · Test</p><h3>Verify quality</h3><p>Test management, QA/QC, test automation, integration, regression, performance and security testing, defect management and release readiness.</p>
         </article>
-        <article class="sdlc-phase-card phase-6" style="--phase-delay:-25s">
+        <article class="sdlc-phase-card phase-6" style="--phase-delay:-27.5s">
           <p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p>
         </article>
-        <article class="sdlc-phase-card phase-7" style="--phase-delay:-30s">
+        <article class="sdlc-phase-card phase-7" style="--phase-delay:-32.5s">
           <p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p>
         </article>
         </div>

@@ -667,7 +667,45 @@
       article:hover { transform: none; }
     }
 
-    .sdlc-wheel-card { overflow: hidden; width: min(100%, 28rem); margin: 0 auto 1.5rem; }
+
+    .sdlc-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      margin: 1rem 0 1.75rem;
+    }
+    .sdlc-wheel-column { min-width: 0; display: flex; justify-content: flex-start; }
+    .sdlc-wheel-card { overflow: hidden; width: min(100%, 28rem); margin: 0; }
+    .sdlc-active-panel { position: relative; min-width: 0; min-height: 19rem; display: grid; align-items: stretch; }
+    .sdlc-phase-card {
+      grid-area: 1 / 1;
+      min-height: 19rem;
+      opacity: 0;
+      visibility: hidden;
+      animation: sdlc-phase-cycle 35s linear infinite;
+      animation-delay: var(--phase-delay);
+      border: 1px solid #d6ad56;
+      background: linear-gradient(145deg, #f3d88f, #c18b32 58%, #8e611f);
+      color: #2b2112;
+      box-shadow: 0 14px 34px #02090e66, inset 0 1px 0 #fff4cf;
+    }
+    .sdlc-phase-card .category { color: #5a3b12; font-weight: 800; }
+    .sdlc-phase-card h3, .sdlc-phase-card p { color: #2b2112; }
+    @keyframes sdlc-phase-cycle {
+      0%, 12% { opacity: 1; visibility: visible; transform: translateY(0); }
+      14%, 100% { opacity: 0; visibility: hidden; transform: translateY(5px); }
+    }
+    @media (max-width: 760px) {
+      .sdlc-showcase { grid-template-columns: 1fr; gap: 1rem; }
+      .sdlc-wheel-column { justify-content: center; }
+      .sdlc-active-panel { min-height: 16rem; }
+      .sdlc-phase-card { min-height: 16rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sdlc-phase-card { animation: none; }
+      .sdlc-phase-card:first-child { opacity: 1; visibility: visible; }
+    }
     .sdlc-wheel-visual {
       position: relative;
       display: grid;
@@ -863,55 +901,73 @@
     <section class="wrap content-section" id="sdlc" aria-labelledby="sdlc-title">
       <h2 id="sdlc-title">End-to-end SDLC experience</h2>
       <p class="section-intro">Hands-on technical work and delivery leadership across all phases, with specialist teams and stakeholders coordinated around clear outcomes.</p>
-      <article class="sdlc-wheel-card sdlc-wheel-card-visual-only">
-          <div class="sdlc-wheel-visual" role="img" aria-label="Animated golden software development lifecycle wheel with seven labelled phases. A fixed pointer highlights each phase in turn.">
-            <div class="sdlc-wheel-pointer"></div>
-            <svg class="sdlc-wheel-svg" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="gold-wheel-gradient" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fff0b8"/>
-                  <stop offset=".28" stop-color="#d6a644"/>
-                  <stop offset=".58" stop-color="#9c681e"/>
-                  <stop offset="1" stop-color="#f8d77f"/>
-                </linearGradient>
-                <radialGradient id="wheel-hub-gradient">
-                  <stop offset="0" stop-color="#fff0c8"/>
-                  <stop offset=".72" stop-color="#d6ad56"/>
-                  <stop offset="1" stop-color="#98631c"/>
-                </radialGradient>
-              </defs>
-              <g class="sdlc-wheel-rotor">
-              <path class="wheel-segment segment-1" style="--segment:0" d="M 155.4 53.6 A 218 218 0 0 1 344.6 53.6 L 294.3 158.1 A 102 102 0 0 0 205.7 158.1 Z"/>
-              <text class="wheel-label" x="250.0" y="92.0" text-anchor="middle">FEASIBILITY</text>
-              <path class="wheel-segment segment-2" style="--segment:1" d="M 344.6 53.6 A 218 218 0 0 1 462.5 201.5 L 349.4 227.3 A 102 102 0 0 0 294.3 158.1 Z"/>
-              <text class="wheel-label" x="373.5" y="151.5" text-anchor="middle">PLAN</text>
-              <path class="wheel-segment segment-3" style="--segment:2" d="M 462.5 201.5 A 218 218 0 0 1 420.4 385.9 L 329.7 313.6 A 102 102 0 0 0 349.4 227.3 Z"/>
-              <text class="wheel-label" x="404.0" y="285.2" text-anchor="middle">DESIGN</text>
-              <path class="wheel-segment segment-4" style="--segment:3" d="M 420.4 385.9 A 218 218 0 0 1 250.0 468.0 L 250.0 352.0 A 102 102 0 0 0 329.7 313.6 Z"/>
-              <text class="wheel-label" x="318.6" y="392.4" text-anchor="middle">IMPLEMENT</text>
-              <path class="wheel-segment segment-5" style="--segment:4" d="M 250.0 468.0 A 218 218 0 0 1 79.6 385.9 L 170.3 313.6 A 102 102 0 0 0 250.0 352.0 Z"/>
-              <text class="wheel-label" x="181.4" y="392.4" text-anchor="middle">TEST</text>
-              <path class="wheel-segment segment-6" style="--segment:5" d="M 79.6 385.9 A 218 218 0 0 1 37.5 201.5 L 150.6 227.3 A 102 102 0 0 0 170.3 313.6 Z"/>
-              <text class="wheel-label" x="96.0" y="285.2" text-anchor="middle">DEPLOY</text>
-              <path class="wheel-segment segment-7" style="--segment:6" d="M 37.5 201.5 A 218 218 0 0 1 155.4 53.6 L 205.7 158.1 A 102 102 0 0 0 150.6 227.3 Z"/>
-              <text class="wheel-label" x="126.5" y="151.5" text-anchor="middle">MAINTAIN</text>
-                <circle cx="250" cy="250" r="101" class="wheel-hub-ring"/>
-              </g>
-              <circle cx="250" cy="250" r="86" class="wheel-hub"/>
-              <text x="250" y="244" class="wheel-center-label" text-anchor="middle">SOFTWARE</text>
-              <text x="250" y="272" class="wheel-center-label" text-anchor="middle">LIFECYCLE</text>
-            </svg>
-          </div>
+      <div class="sdlc-showcase">
+        <div class="sdlc-wheel-column">
+          <article class="sdlc-wheel-card sdlc-wheel-card-visual-only">
+                    <div class="sdlc-wheel-visual" role="img" aria-label="Animated golden software development lifecycle wheel with seven labelled phases. A fixed pointer highlights each phase in turn.">
+                      <div class="sdlc-wheel-pointer"></div>
+                      <svg class="sdlc-wheel-svg" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+                        <defs>
+                          <linearGradient id="gold-wheel-gradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#fff0b8"/>
+                            <stop offset=".28" stop-color="#d6a644"/>
+                            <stop offset=".58" stop-color="#9c681e"/>
+                            <stop offset="1" stop-color="#f8d77f"/>
+                          </linearGradient>
+                          <radialGradient id="wheel-hub-gradient">
+                            <stop offset="0" stop-color="#fff0c8"/>
+                            <stop offset=".72" stop-color="#d6ad56"/>
+                            <stop offset="1" stop-color="#98631c"/>
+                          </radialGradient>
+                        </defs>
+                        <g class="sdlc-wheel-rotor">
+                        <path class="wheel-segment segment-1" style="--segment:0" d="M 155.4 53.6 A 218 218 0 0 1 344.6 53.6 L 294.3 158.1 A 102 102 0 0 0 205.7 158.1 Z"/>
+                        <text class="wheel-label" x="250.0" y="92.0" text-anchor="middle">FEASIBILITY</text>
+                        <path class="wheel-segment segment-2" style="--segment:1" d="M 344.6 53.6 A 218 218 0 0 1 462.5 201.5 L 349.4 227.3 A 102 102 0 0 0 294.3 158.1 Z"/>
+                        <text class="wheel-label" x="373.5" y="151.5" text-anchor="middle">PLAN</text>
+                        <path class="wheel-segment segment-3" style="--segment:2" d="M 462.5 201.5 A 218 218 0 0 1 420.4 385.9 L 329.7 313.6 A 102 102 0 0 0 349.4 227.3 Z"/>
+                        <text class="wheel-label" x="404.0" y="285.2" text-anchor="middle">DESIGN</text>
+                        <path class="wheel-segment segment-4" style="--segment:3" d="M 420.4 385.9 A 218 218 0 0 1 250.0 468.0 L 250.0 352.0 A 102 102 0 0 0 329.7 313.6 Z"/>
+                        <text class="wheel-label" x="318.6" y="392.4" text-anchor="middle">IMPLEMENT</text>
+                        <path class="wheel-segment segment-5" style="--segment:4" d="M 250.0 468.0 A 218 218 0 0 1 79.6 385.9 L 170.3 313.6 A 102 102 0 0 0 250.0 352.0 Z"/>
+                        <text class="wheel-label" x="181.4" y="392.4" text-anchor="middle">TEST</text>
+                        <path class="wheel-segment segment-6" style="--segment:5" d="M 79.6 385.9 A 218 218 0 0 1 37.5 201.5 L 150.6 227.3 A 102 102 0 0 0 170.3 313.6 Z"/>
+                        <text class="wheel-label" x="96.0" y="285.2" text-anchor="middle">DEPLOY</text>
+                        <path class="wheel-segment segment-7" style="--segment:6" d="M 37.5 201.5 A 218 218 0 0 1 155.4 53.6 L 205.7 158.1 A 102 102 0 0 0 150.6 227.3 Z"/>
+                        <text class="wheel-label" x="126.5" y="151.5" text-anchor="middle">MAINTAIN</text>
+                          <circle cx="250" cy="250" r="101" class="wheel-hub-ring"/>
+                        </g>
+                        <circle cx="250" cy="250" r="86" class="wheel-hub"/>
+                        <text x="250" y="244" class="wheel-center-label" text-anchor="middle">SOFTWARE</text>
+                        <text x="250" y="272" class="wheel-center-label" text-anchor="middle">LIFECYCLE</text>
+                      </svg>
+                    </div>
+                  </article>
+        </div>
+        <div class="sdlc-active-panel" aria-live="polite" aria-label="Currently highlighted SDLC phase">
+        <article class="sdlc-phase-card phase-1" style="--phase-delay:0s">
+          <p class="category">01 · Feasibility study</p><h3>Assess and shape</h3><p>Customer needs, technical feasibility, solution options, estimates, dependencies and delivery risks—often in collaboration with sales before contract signing.</p>
         </article>
-      <div class="grid sdlc-grid">
-        <article><p class="category">01 · Feasibility study</p><h3>Assess and shape</h3><p>Customer needs, technical feasibility, solution options, estimates, dependencies and delivery risks—often in collaboration with sales before contract signing.</p></article>
-        <article><p class="category">02 · Plan</p><h3>Set up delivery</h3><p>Scope, schedules, budgets, resources, capacity, governance, suppliers and project plans.</p></article>
-        <article><p class="category">03 · Design</p><h3>Coordinate solution design</h3><p>Requirements, architecture and technical design coordination, integrations, infrastructure and expert input.</p></article>
-        <article><p class="category">04 · Implementation</p><h3>Build and integrate</h3><p>Hands-on software and automation experience, plus leadership of implementation, system integration and multidisciplinary experts.</p></article>
-        <article><p class="category">05 · Test</p><h3>Verify quality</h3><p>Test management, QA/QC, test automation, integration, regression, performance and security testing, defect management and release readiness.</p></article>
-        <article><p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p></article>
-        <article><p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p></article>
-              </div>
+        <article class="sdlc-phase-card phase-2" style="--phase-delay:-5s">
+          <p class="category">02 · Plan</p><h3>Set up delivery</h3><p>Scope, schedules, budgets, resources, capacity, governance, suppliers and project plans.</p>
+        </article>
+        <article class="sdlc-phase-card phase-3" style="--phase-delay:-10s">
+          <p class="category">03 · Design</p><h3>Coordinate solution design</h3><p>Requirements, architecture and technical design coordination, integrations, infrastructure and expert input.</p>
+        </article>
+        <article class="sdlc-phase-card phase-4" style="--phase-delay:-15s">
+          <p class="category">04 · Implementation</p><h3>Build and integrate</h3><p>Hands-on software and automation experience, plus leadership of implementation, system integration and multidisciplinary experts.</p>
+        </article>
+        <article class="sdlc-phase-card phase-5" style="--phase-delay:-20s">
+          <p class="category">05 · Test</p><h3>Verify quality</h3><p>Test management, QA/QC, test automation, integration, regression, performance and security testing, defect management and release readiness.</p>
+        </article>
+        <article class="sdlc-phase-card phase-6" style="--phase-delay:-25s">
+          <p class="category">06 · Deploy</p><h3>Release and transition</h3><p>Deployment coordination, production readiness, customer acceptance, release management and service transition.</p>
+        </article>
+        <article class="sdlc-phase-card phase-7" style="--phase-delay:-30s">
+          <p class="category">07 · Maintain</p><h3>Operate and improve</h3><p>Service delivery, operational support, monitoring, incident/problem handling and continuous improvement.</p>
+        </article>
+        </div>
+      </div>
     </section>
     <section class="wrap content-section" id="delivery" aria-labelledby="delivery-title">
       <div class="section-banner delivery-banner">

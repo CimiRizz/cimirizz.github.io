@@ -695,14 +695,17 @@
       visibility: hidden;
       animation: sdlc-phase-cycle 35s linear infinite;
       animation-delay: var(--phase-delay);
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      box-shadow: none;
+      border: 1px solid #e6c36f;
+      background: linear-gradient(145deg, #f3d88f 0%, #d6a64c 55%, #a87527 100%);
+      color: #2b2112;
+      border-radius: 1.1rem;
+      padding: clamp(1.25rem, 2.7vw, 2rem);
+      box-shadow: 0 14px 34px #02090e66, inset 0 1px 0 #fff4cf;
     }
-    .sdlc-phase-card .category { color: #d6ad56; font-weight: 800; }
-    .sdlc-phase-card h3 { color: #edf6f7; }
-    .sdlc-phase-card p { color: #b4c6cc; }
+    .sdlc-phase-card::before { background: linear-gradient(90deg, #fff2c6, transparent); }
+    .sdlc-phase-card .category { color: #624313; font-weight: 800; }
+    .sdlc-phase-card h3 { color: #2b2112; }
+    .sdlc-phase-card p { color: #3d2c17; }
     @keyframes sdlc-phase-cycle {
       0%, 14.2857% { opacity: 1; visibility: visible; transform: translateY(0); }
       14.3%, 100% { opacity: 0; visibility: hidden; transform: translateY(5px); }

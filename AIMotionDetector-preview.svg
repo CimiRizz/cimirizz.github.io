@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111827"/><stop offset="1" stop-color="#080d18"/></linearGradient>
+ <linearGradient id="video" x2="0" y2="1"><stop stop-color="#526b75"/><stop offset="1" stop-color="#1b3039"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#182438"/><stop offset="1" stop-color="#111a2a"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1440" height="900" fill="url(#bg)"/>
+<rect x="0" y="0" width="1440" height="78" fill="#101a2b"/>
+<circle cx="42" cy="39" r="15" fill="#4adeb5"/><path d="M36 40l5 5 9-12" fill="none" stroke="#09201c" stroke-width="3" stroke-linecap="round"/>
+<text x="72" y="35" fill="#f3f7fc" font-family="Arial,sans-serif" font-size="23" font-weight="700">MOTION<span fill="#4adeb5">.AI</span></text>
+<text x="72" y="56" fill="#8292a8" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">OBJECT DETECTION &amp; TRACKING</text>
+<rect x="1120" y="20" width="138" height="38" rx="19" fill="#153d37" stroke="#287d69"/><circle cx="1141" cy="39" r="5" fill="#4adeb5"/><text x="1155" y="44" fill="#8ef0d2" font-family="Arial,sans-serif" font-size="13">SYSTEM READY</text>
+<circle cx="1300" cy="39" r="17" fill="#26354a"/><text x="1300" y="44" text-anchor="middle" fill="#dbe7f6" font-family="Arial,sans-serif" font-size="13">CR</text>
+<text x="38" y="125" fill="#f4f7fb" font-family="Arial,sans-serif" font-size="27" font-weight="700">Live detection workspace</text>
+<text x="38" y="153" fill="#8292a8" font-family="Arial,sans-serif" font-size="14">Analyze a video or webcam stream and follow every tracked object.</text>
+<rect x="38" y="183" width="920" height="545" rx="16" fill="url(#panel)" stroke="#2b3a50"/>
+<text x="62" y="219" fill="#dbe6f5" font-family="Arial,sans-serif" font-size="15" font-weight="700">PREVIEW</text>
+<rect x="812" y="197" width="120" height="28" rx="14" fill="#173c36"/><circle cx="829" cy="211" r="4" fill="#4adeb5"/><text x="841" y="216" fill="#8ef0d2" font-family="Arial,sans-serif" font-size="11">TRACKING LIVE</text>
+<rect x="62" y="242" width="872" height="414" rx="10" fill="url(#video)"/>
+<path d="M62 485L240 360 392 465 555 315 742 452 934 330V656H62Z" fill="#243f47" opacity=".8"/>
+<path d="M62 548L260 440 420 532 620 395 810 510 934 430V656H62Z" fill="#182f39" opacity=".8"/>
+<path d="M62 575L934 575M62 610L934 610" stroke="#78909b" opacity=".18"/>
+<path d="M145 242V656M300 242V656M455 242V656M610 242V656M765 242V656" stroke="#b8d0d5" opacity=".09"/>
+<!-- tracked person A -->
+<path d="M270 368 C250 382 244 408 247 439 L239 512 L263 516 L279 453 L290 516 L315 514 L306 433 C311 404 301 379 286 368Z" fill="#26323a"/>
+<circle cx="279" cy="348" r="20" fill="#c6a58c"/><path d="M259 345q20-29 40 0" fill="#26313d"/>
+<rect x="228" y="319" width="100" height="207" rx="5" fill="none" stroke="#4adeb5" stroke-width="3"/>
+<rect x="228" y="292" width="116" height="25" rx="5" fill="#0c8b70"/><text x="238" y="309" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700">PERSON #01  98%</text>
+<path d="M278 517 Q330 545 372 528 T440 492" fill="none" stroke="#4adeb5" stroke-width="3" stroke-dasharray="7 7" filter="url(#glow)"/>
+<!-- tracked person B -->
+<circle cx="670" cy="353" r="18" fill="#c5a087"/><path d="M651 350q18-28 37 0" fill="#253448"/><path d="M651 375q19-12 38 0l17 72-20 8-16-48-13 51-22-5 12-72Z" fill="#465a73"/>
+<rect x="632" y="326" width="91" height="143" rx="5" fill="none" stroke="#60a5fa" stroke-width="3"/>
+<rect x="632" y="299" width="112" height="25" rx="5" fill="#2563b8"/><text x="642" y="316" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700">PERSON #02  96%</text>
+<path d="M676 470 Q715 501 758 486 T826 458" fill="none" stroke="#60a5fa" stroke-width="3" stroke-dasharray="7 7"/>
+<!-- tracked bag -->
+<rect x="475" y="493" width="56" height="49" rx="8" fill="#c08a4d"/><path d="M487 494q0-22 16-22t16 22" fill="none" stroke="#e8bd80" stroke-width="5"/>
+<rect x="464" y="478" width="78" height="80" rx="5" fill="none" stroke="#fbbf24" stroke-width="3"/>
+<rect x="464" y="451" width="104" height="25" rx="5" fill="#a96b0b"/><text x="474" y="468" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700">BAG #03  91%</text>
+<rect x="62" y="674" width="872" height="35" rx="8" fill="#0d1726"/><circle cx="82" cy="691" r="5" fill="#4adeb5"/><text x="96" y="696" fill="#b9c8da" font-family="Arial,sans-serif" font-size="12">sample_scene.mp4</text><text x="755" y="696" fill="#8292a8" font-family="Arial,sans-serif" font-size="12">00:18 / 00:42</text>
+<!-- right column -->
+<rect x="980" y="183" width="422" height="253" rx="16" fill="url(#panel)" stroke="#2b3a50"/>
+<text x="1005" y="219" fill="#f1f5fb" font-family="Arial,sans-serif" font-size="16" font-weight="700">Detection summary</text>
+<text x="1005" y="249" fill="#8292a8" font-family="Arial,sans-serif" font-size="12">CURRENT FRAME</text>
+<text x="1005" y="294" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="700">03</text><text x="1005" y="316" fill="#8292a8" font-family="Arial,sans-serif" font-size="12">Objects detected</text>
+<text x="1172" y="294" fill="#fff" font-family="Arial,sans-serif" font-size="34" font-weight="700">97.2%</text><text x="1172" y="316" fill="#8292a8" font-family="Arial,sans-serif" font-size="12">Avg. confidence</text>
+<path d="M1005 340H1377" stroke="#2b3a50"/>
+<circle cx="1015" cy="369" r="5" fill="#4adeb5"/><text x="1030" y="374" fill="#dce7f5" font-family="Arial,sans-serif" font-size="13">Person</text><text x="1365" y="374" text-anchor="end" fill="#8ef0d2" font-family="Arial,sans-serif" font-size="13">02 tracked</text>
+<circle cx="1015" cy="402" r="5" fill="#fbbf24"/><text x="1030" y="407" fill="#dce7f5" font-family="Arial,sans-serif" font-size="13">Bag</text><text x="1365" y="407" text-anchor="end" fill="#f8d48a" font-family="Arial,sans-serif" font-size="13">01 tracked</text>
+<rect x="980" y="456" width="422" height="272" rx="16" fill="url(#panel)" stroke="#2b3a50"/>
+<text x="1005" y="493" fill="#f1f5fb" font-family="Arial,sans-serif" font-size="16" font-weight="700">Tracked objects</text>
+<rect x="1004" y="513" width="374" height="55" rx="9" fill="#1c2a3e"/><rect x="1018" y="526" width="29" height="29" rx="7" fill="#164b40"/><text x="1032" y="546" text-anchor="middle" fill="#7cf0d1" font-family="Arial,sans-serif" font-size="12">01</text><text x="1060" y="536" fill="#e7eef8" font-family="Arial,sans-serif" font-size="13" font-weight="700">Person</text><text x="1060" y="553" fill="#8292a8" font-family="Arial,sans-serif" font-size="11">Moving · 2.4 m/s</text><text x="1355" y="546" text-anchor="end" fill="#8ef0d2" font-family="Arial,sans-serif" font-size="12">98%</text>
+<rect x="1004" y="578" width="374" height="55" rx="9" fill="#1c2a3e"/><rect x="1018" y="591" width="29" height="29" rx="7" fill="#1c3e69"/><text x="1032" y="611" text-anchor="middle" fill="#9ccaff" font-family="Arial,sans-serif" font-size="12">02</text><text x="1060" y="601" fill="#e7eef8" font-family="Arial,sans-serif" font-size="13" font-weight="700">Person</text><text x="1060" y="618" fill="#8292a8" font-family="Arial,sans-serif" font-size="11">Walking · 1.7 m/s</text><text x="1355" y="611" text-anchor="end" fill="#9ccaff" font-family="Arial,sans-serif" font-size="12">96%</text>
+<rect x="1004" y="643" width="374" height="55" rx="9" fill="#1c2a3e"/><rect x="1018" y="656" width="29" height="29" rx="7" fill="#59421b"/><text x="1032" y="676" text-anchor="middle" fill="#f8d48a" font-family="Arial,sans-serif" font-size="12">03</text><text x="1060" y="666" fill="#e7eef8" font-family="Arial,sans-serif" font-size="13" font-weight="700">Bag</text><text x="1060" y="683" fill="#8292a8" font-family="Arial,sans-serif" font-size="11">Stationary · 0.1 m/s</text><text x="1355" y="676" text-anchor="end" fill="#f8d48a" font-family="Arial,sans-serif" font-size="12">91%</text>
+<text x="38" y="786" fill="#8494a9" font-family="Arial,sans-serif" font-size="12">ILLUSTRATIVE UI PREVIEW · SAMPLE DETECTION DATA</text>
+<text x="38" y="824" fill="#d8e2ef" font-family="Arial,sans-serif" font-size="14">Upload video or connect webcam  •  Detect objects  •  Track identities and movement trails</text>
+</svg>

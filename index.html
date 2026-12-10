@@ -802,6 +802,9 @@
     }
     .segment-2,.segment-4,.segment-6 { fill: #d6a644; }
     .wheel-label {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sdlc-wheel-label-counter 35s linear infinite;
       fill: #fff3cf;
       font-size: 15px;
       font-weight: 800;
@@ -838,12 +841,13 @@
       filter: drop-shadow(0 3px 4px #000);
     }
     @keyframes sdlc-wheel-spin { to { transform: rotate(-360deg); } }
+    @keyframes sdlc-wheel-label-counter { to { transform: rotate(360deg); } }
     @keyframes sdlc-segment-highlight {
       0%, 14.2857% { stroke: #fff8df; stroke-width: 10; filter: drop-shadow(0 0 12px #fff0b0) drop-shadow(0 2px 3px #3c2608); }
       14.3%, 100% { stroke: #ffe8a5; stroke-width: 5; filter: drop-shadow(0 2px 3px #3c2608); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .sdlc-wheel-rotor, .wheel-segment { animation: none; }
+      .sdlc-wheel-rotor, .wheel-segment, .wheel-label { animation: none; }
     }
     .sdlc-wheel-svg defs { display: none; }
   </style>

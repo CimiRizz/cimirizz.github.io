@@ -850,7 +850,26 @@
       .sdlc-wheel-rotor, .wheel-segment, .wheel-label { animation: none; }
     }
     .sdlc-wheel-svg defs { display: none; }
-  </style>
+  
+    /* Gold shimmer for the main Portfolio heading */
+    #name {
+      color: #f5d477;
+      background: linear-gradient(110deg, #9b6b20 0%, #f8df91 22%, #fff8d9 35%, #c18b2d 50%, #fff0b0 65%, #a87524 82%, #f8df91 100%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 7px #e8bd5b66);
+      animation: portfolio-gold-shimmer 3.6s ease-in-out infinite;
+    }
+    @keyframes portfolio-gold-shimmer {
+      0%, 100% { background-position: 100% 50%; filter: drop-shadow(0 0 5px #e8bd5b55); }
+      50% { background-position: 0% 50%; filter: drop-shadow(0 0 13px #f4d477aa); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #name { animation: none; background-position: 50% 50%; }
+    }
+</style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="f8c44266-e617-4fc1-918c-865ecae966a9"></script>
 </head>
 <body>

@@ -853,18 +853,36 @@
   
     /* Gold shimmer for the main Portfolio heading */
     #name {
-      color: #c99a32;
-      background: linear-gradient(110deg, #6f4b12 0%, #9a6b1c 18%, #c99a32 34%, #e0bd62 43%, #b88727 52%, #8a5e16 68%, #d2a844 84%, #765014 100%);
-      background-size: 240% 100%;
+      color: #d4a72c;
+      background: linear-gradient(180deg,
+        #fff2a6 0%, #f0d36c 9%, #b98519 19%, #ffeb8a 28%,
+        #d5a52b 39%, #8a5b0d 50%, #e5bd45 61%,
+        #a87312 72%, #f8df78 84%, #9a6810 94%, #f4d66b 100%);
+      background-size: 100% 220%;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 4px #b8872740);
-      animation: portfolio-gold-shimmer 14s ease-in-out infinite;
+      -webkit-text-stroke: 1px #8a5d13;
+      text-shadow:
+        0 1px 0 #f9e38c,
+        0 2px 0 #bd8a20,
+        0 3px 0 #95650f,
+        0 4px 0 #70480b,
+        0 5px 0 #593806,
+        0 7px 5px #1a1208aa,
+        0 10px 12px #0008;
+      filter: drop-shadow(0 0 5px #d4a72c55);
+      animation: portfolio-gold-shimmer 32s ease-in-out infinite;
     }
     @keyframes portfolio-gold-shimmer {
-      0%, 100% { background-position: 100% 50%; filter: drop-shadow(0 0 3px #b8872733); }
-      50% { background-position: 0% 50%; filter: drop-shadow(0 0 7px #d2a84466); }
+      0%, 100% {
+        background-position: 50% 100%;
+        filter: drop-shadow(0 0 4px #b9851940);
+      }
+      50% {
+        background-position: 50% 0%;
+        filter: drop-shadow(0 0 9px #e4bd4c70);
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       #name { animation: none; background-position: 50% 50%; }

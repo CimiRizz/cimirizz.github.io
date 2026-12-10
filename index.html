@@ -403,7 +403,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       gap: .4rem;
       padding: clamp(1.25rem, 3vw, 1.75rem);
       text-align: center;
@@ -412,7 +412,13 @@
       border-top: 3px solid var(--accent);
       border-radius: .75rem;
     }
-    .delivery-metrics-grid dt { font-weight: 700; }
+    .delivery-metrics-grid dt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.8em;
+      font-weight: 700;
+    }
     .delivery-metrics-grid dd { margin: 0; }
     .delivery-metric-value {
       color: var(--accent);
